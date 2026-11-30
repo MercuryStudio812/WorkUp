@@ -1,0 +1,372 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat", sans-serif;
+    overflow-x: hidden;
+}
+header{
+    position: fixed;
+    background-color: #2d2e2e;
+    height: 10vh;
+    display: flex;
+    width: 100vw;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+.header-line{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    padding: 7vw;
+    align-items: center;
+    justify-content: flex-start;
+    color: white;
+}
+.header-title-text{
+    font-size: 2.5rem;
+    position: relative;
+    right: 3vw;
+    font-weight: 500;
+    color: white;
+}
+.header-link{
+    position: relative;
+    left: 60vw;
+    margin-left: 3vw;
+    color: white;
+    text-decoration: none;
+    outline: none;
+    transition: 0.2s all;
+}
+.header-link:hover{
+    color: #b3b5b4;
+}
+.header-link:active{
+    color: #555755;
+}
+.about-block{
+    max-width: 100%;
+    min-height: 30vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 0 30px;
+    gap: 8vh;
+}
+.about-title-container{
+    width: 100%;
+    height: auto;
+    position: relative;
+    top: 7dvh;
+}
+.about-title{
+    font-size: 5rem;
+    font-weight: 500;
+}
+.about-text-container{
+    width: 100%;
+    height: auto;
+    position: relative;
+    bottom: 4dvh;
+}
+.about-text{
+    font-size: 1.7rem;
+    font-weight: 300;
+}
+.separator-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.separator{
+    width: 95%;
+    height: 1px;
+    background: black;
+}
+#createAccountLink{
+    color: #60a5fa;
+    transition: 0.3s all;
+}
+.title-span{
+    color: #2536eb;
+}
+#createAccountLink:hover{
+    color: #b3b5b4;
+}
+#createAccountLink:active{
+    color: #555755;
+}
+.start-work-block{
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    top: 5vh;
+    gap: 15vh;
+    height: 85vh;
+}
+.start-work-container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+.start-work-text{
+    font-size: 3rem;
+}
+.work-button{
+    border: none;
+    width: 15vw;
+    height: 7vh;
+    border-radius: 30px;
+    background: #2536eb;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    transition: 0.2s all;
+}
+.work-button:hover{
+    transform: scale(1.1);
+    cursor: pointer;
+}
+.work-button:active{
+    transform: scale(0.9);
+    cursor: pointer;
+}
+.login-block{
+    position: fixed;
+    z-index: 101;
+    top: 15%;
+    left: 25%;
+    width: 50%;
+    height: 80vh;
+    background: white;
+    box-shadow: 0px 0px 15px 1px black;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5vh;
+}
+.login-text{
+    font-size: 2rem;
+}
+.close-login-button{
+    font-family: "Montserrat";
+    position: relative;
+    left: 45%;
+    bottom: 22%;
+    border: none;
+    background-color: transparent;
+    background-image: url("../asstes/close.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 30px;
+    height: 30px;
+}
+.close-login-button:hover{
+    cursor: pointer;
+}
+.input-group{
+    width: 100%;
+    height: 24vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    bottom: 5vh;
+}
+.login-input-container{
+    width: 100%;
+    height: 12vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.login-input-text{
+    position: relative;
+    right: 20vw;
+    bottom: 43px;
+    font-size: 0.8rem;
+    transition: 0.2s all;
+}
+.login-input{
+    width: 90%;
+    height: 100%;
+    border: 0.7px solid blue;
+    border-radius: 20px;
+    font-family: "Montserrat";
+    padding: 10px;
+    font-size: 15px;
+    transition: 0.2s all;
+}
+.login-input:focus{
+    border: 0.7px solid black;
+    outline: none;
+}
+.login-input:focus + .login-input-text{
+    transform: translate(-5px, -37px) scale(0.9);
+}
+.login-button{
+    width: 20vw;
+    height: 6vh;
+    background: #2536eb;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-family: "Montserrat";
+}
+.login-button:hover{
+    cursor: pointer;
+}
+.login-bottom-section button{
+    border: none;
+    outline: none;
+    box-shadow: none;
+    width: 10vw;
+    height: 40px;
+    font-family: "Montserrat", sans-serif;
+    background: transparent;
+    transition: 0.2s all;
+}
+.login-bottom-section button:hover{
+    cursor: pointer;
+    transform: scale(0.9);
+}
+.registration-block{
+    position: fixed;
+    z-index: 101;
+    top: 15%;
+    left: 25%;
+    width: 50%;
+    height: 80vh;
+    background: white;
+    box-shadow: 0px 0px 15px 1px black;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 2vh;
+}
+.reg-text{
+    font-size: 2rem;
+}
+.registration-group{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.reg-phone-input{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.reg-pass-input{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.reg-double_pass-input{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s all;
+}
+.reg-input{
+    width: 90%;
+    height: 3vh;
+    border: 0.7px solid blue;
+    border-radius: 20px;
+    font-family: "Montserrat";
+    padding: 10px;
+    font-size: 15px;
+    transition: 0.2s all;
+    color: black;
+}
+.reg-input:focus{
+    outline: none;
+    box-shadow: none;
+    border: 0.7px solid black;
+}
+.reg-placeholder{
+    position: relative;
+    bottom: 5.5dvh;
+    right: 18dvw;
+    font-size: 12px;
+    transition: 0.2s all;
+}
+.password-check-group{
+    width: 100%;
+    height: 15dvh;
+    display: flex;
+    flex-direction: column;
+    align-items:  flex-start;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    bottom: 3dvh;
+    opacity: 0;
+    transition: 0.2s all;
+}
+.password-check-line{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 5dvw;
+}
+.check-icon{
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: black;
+}
+.check-text{
+    font-size: 12px;
+    color: rgb(154, 1, 1);
+}
+.reg-input:focus + .reg-placeholder{
+    transform: translate(-5px, -37px) scale(0.9);
+}
+.reg-pass-input:has(input:focus) ~ .password-check-group {
+    display: flex !important; 
+    opacity: 1;
+}
+.registration-group:has(.reg-pass-input input:focus) ~ .registration-button {
+    transform: translateY(-8vh);
+}
+.registration-button{
+    width: 16vw;
+    height: 50px;
+    background: #2536eb;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-family: "Montserrat";
+    position: relative;
+    bottom: 20px;
+    top: 6vh;
+}
+.registration-button:hover{
+    cursor: pointer;
+}

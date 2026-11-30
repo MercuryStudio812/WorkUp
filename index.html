@@ -1,24 +1,99 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="styles/style.css">
+        <script src="scripts/main.js"></script>
+        <script src="scripts/registration.js"></script>
     </head>
     <body>
         <header>
             <div class="header-line">
                 <p class="header-title-text">WorkUp</p>
-                <a class="header-link">Войти</a>
-                <a class="header-link">Создать аккаунт</a>
+                <a class="header-link" href="">Войти</a>
+                <a class="header-link" href="" id="createAccountLink">Создать аккаунт</a>
             </div>
         </header>
         <div class="about-block">
             <div class="about-title-container">
-                <p class="about-title">WorkUp - первая биржа для подростков в России</p>
+                <p class="about-title"><span class="title-span">WorkUp</span> - первая биржа для подростков в России</p>
             </div>
             <div class="about-text-container">
-                <p class="about-text">Подросткам негде легально заработать. Мы это исправляем: биржа заказов дяя 14-18 лет с оформлением самозанятости. Ты работаешь - мы следим за законом.</p>
+                <p class="about-text">Подросткам негде легально заработать. Мы это исправляем: биржа заказов для 14-18 лет с оформлением самозанятости. Ты работаешь - мы следим за законом.</p>
             </div>
         </div>
-        <div class="separator"></div>
+        <div class="separator-container">
+            <div class="separator"></div>
+        </div>
+        <div class="start-work-block">
+            <div class="start-work-container">
+                <p class="start-work-text">Для работодателя</p>
+                <button class="work-button">Найти исполнителя</button>
+            </div>
+            <div class="start-work-container">
+                <p class="start-work-text">Для соискателя</p>
+                <button class="work-button">Найти работу</button>
+            </div>
+        </div>
+        <div class="separator-container">
+            <div class="separator"></div>
+        </div>
+        <footer>
+
+        </footer>
+
+        <div data-loginClass="employer" class="login-block" style="display: none;">
+            <p class="login-text">Войдите в аккаунт работодателя</p>
+            <button class="close-login-button"></button>
+            <div class="input-group">
+                <div class="login-input-container">
+                    <input class="login-input" type="phone">
+                    <p class="login-input-text">Телефон</p>
+                </div>
+                <div class="login-input-container">
+                    <input class="login-input" type="password">
+                    <p class="login-input-text">Пароль</p>
+                </div>
+            </div>
+            <button class="login-button">Войти</button>
+            <div class="login-bottom-section">
+                <button class="forgot-password">Забыли пароль?</button>
+                <button class="sign-login">Создать аккаунт</button>
+            </div>
+        </div>
+        <div class="registration-block" style="display: none;">
+            <p class="reg-text">Регистрация работодателя</p>
+            <div class="registration-group">
+                <div class="reg-phone-input">
+                    <input class="reg-input" type="phone">
+                    <p class="reg-placeholder">Номер телефона</p>
+                </div>
+                <div class="reg-pass-input">
+                    <input class="reg-input" type="password">
+                    <p class="reg-placeholder">Придумайте пароль</p>
+                </div>
+                <div class="password-check-group" style="display: none;">
+                    <div class="password-check-line">
+                        <div class="check-icon"></div>
+                        <div class="check-text">От 8 до 12 символов</div>
+                    </div>
+                    <div class="password-check-line">
+                        <div class="check-icon"></div>
+                        <div class="check-text">Минимум 1 заглавная буква</div>
+                    </div>
+                    <div class="password-check-line">
+                        <div class="check-icon"></div>
+                        <div class="check-text">Минимум 1 цифра</div>
+                    </div>
+                </div>
+                <div class="reg-double_pass-input">
+                    <input class="reg-input" type="password">
+                    <p class="reg-placeholder">Повторите пароль</p>
+                </div>
+            </div>
+            <button class="registration-button">Зарегистрироваться</button>
+        </div>
     </body>
 </html>

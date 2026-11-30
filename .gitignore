@@ -1,0 +1,14 @@
+# Секреты
+.env
+keys.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Системное
+.DS_Store
+Thumbs.db
