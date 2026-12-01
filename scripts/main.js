@@ -32,14 +32,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (number.startsWith("+7")) number = "8" + number.slice(2);
         if (number[0] !== "8") return false;
         if (number.length !== 11) return false;
-        if (isNaN(parseInt(number))) return false;
+        if (/[^0-9]/.test(number)) return false;
         return true;
     }
 
     function checkPassword() {
         const password = loginLabels[1].value;
         if (password.length < 8 || password.length > 12) return false;
-        if (/\W/.test(password)) return false;
+        if (/[а-яА-Я]/.test(password)) return false;
         return true;
     }
 

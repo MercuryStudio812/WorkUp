@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const fullNameInput = document.querySelectorAll(".reg-input")[4];
     const fatherNameInput = document.querySelectorAll(".reg-input")[5];
     const cityInput = document.querySelectorAll(".reg-input")[6];
+    const specialtyInput = document.querySelectorAll(".reg-input")[7];
     const nextContainer = document.querySelector(".reg-next-blocks");
 
     const nButtons = document.querySelectorAll(".next-button");
@@ -24,6 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let goodName = false;
     let goodFullname = false;
     let goodFatherName = false;
+    let goodCity = false;
+    let goodSpecialty = false;
 
     function checkPassword(){
         let password = passwordInput.value;
@@ -55,6 +58,10 @@ document.addEventListener("DOMContentLoaded", () => {
             passwordInput.style.borderColor = "red";
             goodPassword = false;
         }
+        if (/[а-яА-ЯёЁ]/.test(password)) {
+            passwordInput.style.borderColor = "red"; 
+            goodPassword = false;
+        }
 
         
         return goodPassword;
@@ -69,6 +76,26 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!/^\d{11}$/.test(number)) return false;
         return true;
     }
+     
+    function checkTextInput(input, isRequired=true, minLen = 2){
+        const val = input.value.trim();
+        let goodVarible = true;
+        
+        if(isRequired && /^[а-яА-ЯёЁ\s-]+$/.test(val) && val.length >= minLen){
+            input.style.borderColor = "blue";
+            goodVarible = true;
+        }
+        else if(!isRequired && ((/^[а-яА-ЯёЁ\s-]+$/.test(val) && val.length >= minLen) || val.length == 0)){
+            input.style.borderColor = "blue";
+            goodVarible = true;
+        }
+        else{
+            input.style.borderColor = "red";
+            goodVarible = false;
+        }
+
+        return goodVarible;
+    }
 
     phoneInput.addEventListener("input", () => {
         if(checkPhone(phoneInput.value)){
@@ -80,42 +107,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     nameInput.addEventListener("input", () => {
-        const val = nameInput.value.trim();
-
-        if(/^[а-яА-ЯёЁ\s-]+$/.test(val) && val.length >= 2){
-            nameInput.style.borderColor = "blue";
-            goodName = true;
-        }
-        else{
-            nameInput.style.borderColor = "red";
-            goodName = false;
-        }
+        goodName = checkTextInput(nameInput, true);
     });
-
     fullNameInput.addEventListener("input", () => {
-        const val = fullNameInput.value.trim();
-
-        if(/^[а-яА-ЯёЁ\s-]+$/.test(val) && val.length >= 2){
-            fullNameInput.style.borderColor = "blue";
-            goodFullname = true;
-        }
-        else{
-            fullNameInput.style.borderColor = "red";
-            goodFullname = false;
-        }
+        goodFullname = checkTextInput(fullNameInput, true);
     });
-
     fatherNameInput.addEventListener("input", () => {
-        const val = fatherNameInput.value.trim();
-
-        if((/^[а-яА-ЯёЁ\s-]+$/.test(val) && val.length >= 2) || val.length == 0 || val == null){
-            fatherNameInput.style.borderColor = "blue";
-            goodFatherName = true;
-        }
-        else{
-            fatherNameInput.style.borderColor = "red";
-            goodFatherName = false;
-        }
+        goodFatherName = checkTextInput(fatherNameInput, false, 4);
+    });
+    cityInput.addEventListener("input", () => {
+        goodCity = checkTextInput(cityInput, false, 3);
+    });
+    specialtyInput.addEventListener("input", () => {
+        goodSpecialty = checkTextInput(specialtyInput, true, 4);
     });
 
     document.querySelectorAll(".reg-input").forEach((input, i) => {
@@ -145,10 +149,10 @@ document.addEventListener("DOMContentLoaded", () => {
             nextRegistrationWindow.style.display = "none";
     });
     bButtons[1].addEventListener("click", () => {
-        document.querySelector(".reg-next-blocks").style.transform = "translateX(25%)";
+        document.querySelector(".reg-next-blocks").style.transform = "translateX(0)";
     })
 
-    async function registration_worker(_full_name, _phone, _password, _city=null, _specialty=null) {
+    async function registration_worker(_full_name, _phone, _password, _city=null, _specialty) {
         const res = await fetch("http://127.0.0.1:5000/registrationWorker", {
             method: "POST",
             headers: {
@@ -159,8 +163,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 phone: _phone,
                 password: _password,
                 city: _city,
-                specialty: _specialty,
-            }),
+                specialty: _specialty
+            })
         });
 
         if (!res.ok) {
@@ -189,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     nButtons[1].addEventListener("click", async () => {
-        if (cityInput.value.trim().length < 2) {
+        if(!goodCity || !goodSpecialty){
             return;
         }
 
@@ -201,7 +205,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     fullName, 
                     phoneInput.value.trim(), 
                     passwordInput.value.trim(),
-                    cityInput.value.trim()
+                    cityInput.value.trim(),
+                    specialtyInput.value.trim()
                 );
                 
                 alert("Успешно!");

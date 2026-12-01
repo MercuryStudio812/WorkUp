@@ -420,7 +420,7 @@ header{
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 20px;
 }
 .next-button{
     width: 15dvw;
@@ -443,11 +443,12 @@ header{
     cursor: pointer;
 }
 .back-button{
-    width: 12dvw;
+    width: 14dvw;
     height: 5dvh;
-    border: 0.7px solid rgb(40, 40, 40);
+    border: 0.5px solid rgb(40, 40, 40);
     border-radius: 20px;
     transition: 0.2s all;
+    background-color: white;
 }
 .back-button:hover{
     cursor: pointer;
