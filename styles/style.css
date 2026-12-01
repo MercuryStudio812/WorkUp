@@ -370,3 +370,267 @@ header{
 .registration-button:hover{
     cursor: pointer;
 }
+.registration-next-window{
+    position: fixed;
+    z-index: 101;
+    top: 15%;
+    left: 25%;
+    width: 50dvw;
+    height: 80vh;
+    background: white;
+    box-shadow: 0px 0px 15px 1px black;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-x: hidden;
+}
+.reg-next-text{
+    font-size: 20px;
+}
+.reg-next-blocks{
+    width: 50dvw;
+    height: 100%;
+    display: flex;
+
+    transition: transform 0.4s ease;
+}
+.reg-next-block{
+    flex: 0 0 100%;
+    min-width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    bottom: 10dvh;
+}
+.reg-next-input{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.reg-next-buttons{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.next-button{
+    width: 15dvw;
+    height: 5dvh;
+    border: 0.7px solid blue;
+    border-radius: 20px;
+    font-family: "Montserrat";
+    background-color: blue;
+    color: white;
+    transition: 0.2s all;
+}
+.next-button:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+.next-button:active{
+    transform: scale(0.9);
+}
+.next-button:hover{
+    cursor: pointer;
+}
+.back-button{
+    width: 12dvw;
+    height: 5dvh;
+    border: 0.7px solid rgb(40, 40, 40);
+    border-radius: 20px;
+    transition: 0.2s all;
+}
+.back-button:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+.back-button:active{
+    transform: scale(0.9);
+}
+#suka{
+    right: 15dvw;
+}
+
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+    }
+    .separator{
+        height: 0.5px;
+    }
+    header {
+        width: 100%;
+        padding: 0 15px;
+        box-sizing: border-box;
+    }
+    
+    .header-line {
+        padding: 0;
+        justify-content: space-between;
+    }
+
+    .header-title-text {
+        font-size: 1.5rem;
+        right: 0;
+    }
+
+    .header-link {
+        left: 0;
+        margin-left: 10px;
+        font-size: 0.85rem;
+    }
+    .about-block {
+        padding-top: 6vh; 
+        padding-left: 15px;
+        padding-right: 15px;
+        gap: 3vh;
+    }
+
+    .about-title {
+        font-size: 2rem; 
+        line-height: 1.3;
+    }
+    
+    .about-text {
+        font-size: 1rem;
+        line-height: 1.4;
+        position: relative;
+        top: 4vh;
+    }
+
+    .start-work-text {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    .work-button {
+        width: 85%;
+        height: 50px;
+        font-size: 1rem;
+    }
+
+    .login-block {
+        width: 90vw;
+        left: 5vw;
+        height: auto;
+        min-height: 55vh;
+        top: 20%;
+        padding-bottom: 20px;
+    }
+
+    .login-text {
+        font-size: 1.4rem;
+        text-align: center;
+        margin-top: 30px;
+        padding: 0 15px;
+        line-height: 1.3;
+    }
+
+    .close-login-button {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        left: auto;
+        bottom: auto;
+    }
+
+    .login-input-container {
+        height: 8vh; 
+    }
+
+    .login-input {
+        width: 85%;
+        height: 5vh;
+    }
+
+    .login-input-text {
+        right: 35%;
+        bottom: 40px;
+    }
+
+    .login-button {
+        width: 60%;
+    }
+
+    .login-bottom-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .login-bottom-section button {
+        width: auto;
+        font-size: 0.9rem;
+    }
+
+    .registration-block {
+        width: 90vw;
+        left: 5vw;
+        height: auto;
+        min-height: 60vh;
+        top: 15%;
+        padding-bottom: 20px;
+    }
+
+    .reg-text {
+        font-size: 1.4rem;
+        text-align: center;
+        padding: 0 15px;
+    }
+
+    .reg-input {
+        width: 85%;
+    }
+
+    .reg-placeholder {
+        right: 10vw; 
+    }
+
+    .registration-button {
+        width: 70%;
+        top: 2vh;
+    }
+
+    .registration-group:has(.reg-pass-input input:focus) ~ .registration-button {
+        transform: none; 
+    }
+
+    .registration-next-window {
+        width: 90vw;
+        left: 5vw;
+        height: auto;
+        min-height: 60vh;
+        top: 15%;
+    }
+
+    .reg-next-text {
+        font-size: 1.3rem;
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    .reg-next-blocks {
+        width: 90vw;
+    }
+
+    .reg-next-input {
+        margin-bottom: 15px;
+    }
+
+    .next-button {
+        width: 60vw;
+        height: 50px;
+        margin-top: 10px;
+    }
+}

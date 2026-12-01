@@ -6,10 +6,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const placeholders = document.querySelectorAll(".reg-placeholder");
     const registrationButton = document.querySelector(".registration-button");
 
+    const registrationWindow = document.querySelector(".registration-block");
+    const nextRegistrationWindow = document.querySelector(".registration-next-window");
+    const nameInput = document.querySelectorAll(".reg-input")[3];
+    const fullNameInput = document.querySelectorAll(".reg-input")[4];
+    const fatherNameInput = document.querySelectorAll(".reg-input")[5];
+    const cityInput = document.querySelectorAll(".reg-input")[6];
+    const nextContainer = document.querySelector(".reg-next-blocks");
+
+    const nButtons = document.querySelectorAll(".next-button");
+    const bButtons = document.querySelectorAll(".back-button");
+
     const loginWindow = document.querySelector(".login-block");
 
     let goodPassword = false;
     let doublePassword = false;
+    let goodName = false;
+    let goodFullname = false;
+    let goodFatherName = false;
 
     function checkPassword(){
         let password = passwordInput.value;
@@ -42,7 +56,9 @@ document.addEventListener("DOMContentLoaded", () => {
             goodPassword = false;
         }
 
+        
         return goodPassword;
+
     }
 
     function checkPhone(number) {
@@ -53,6 +69,54 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!/^\d{11}$/.test(number)) return false;
         return true;
     }
+
+    phoneInput.addEventListener("input", () => {
+        if(checkPhone(phoneInput.value)){
+            phoneInput.style.borderColor = "blue";
+        }
+        else{
+            phoneInput.style.borderColor = "red";
+        }
+    });
+
+    nameInput.addEventListener("input", () => {
+        const val = nameInput.value.trim();
+
+        if(/^[а-яА-ЯёЁ\s-]+$/.test(val) && val.length >= 2){
+            nameInput.style.borderColor = "blue";
+            goodName = true;
+        }
+        else{
+            nameInput.style.borderColor = "red";
+            goodName = false;
+        }
+    });
+
+    fullNameInput.addEventListener("input", () => {
+        const val = fullNameInput.value.trim();
+
+        if(/^[а-яА-ЯёЁ\s-]+$/.test(val) && val.length >= 2){
+            fullNameInput.style.borderColor = "blue";
+            goodFullname = true;
+        }
+        else{
+            fullNameInput.style.borderColor = "red";
+            goodFullname = false;
+        }
+    });
+
+    fatherNameInput.addEventListener("input", () => {
+        const val = fatherNameInput.value.trim();
+
+        if((/^[а-яА-ЯёЁ\s-]+$/.test(val) && val.length >= 2) || val.length == 0 || val == null){
+            fatherNameInput.style.borderColor = "blue";
+            goodFatherName = true;
+        }
+        else{
+            fatherNameInput.style.borderColor = "red";
+            goodFatherName = false;
+        }
+    });
 
     document.querySelectorAll(".reg-input").forEach((input, i) => {
         input.addEventListener("blur", () => {
@@ -75,6 +139,14 @@ document.addEventListener("DOMContentLoaded", () => {
             doublePassword = false;
         }
     });
+
+    bButtons[0].addEventListener("click", () => {
+            registrationWindow.style.display = "flex";
+            nextRegistrationWindow.style.display = "none";
+    });
+    bButtons[1].addEventListener("click", () => {
+        document.querySelector(".reg-next-blocks").style.transform = "translateX(25%)";
+    })
 
     async function registration_worker(_full_name, _phone, _password, _city=null, _specialty=null) {
         const res = await fetch("http://127.0.0.1:5000/registrationWorker", {
@@ -101,23 +173,42 @@ document.addEventListener("DOMContentLoaded", () => {
         return data;
     }
 
-    registrationButton.addEventListener("click", async () => {
-        const data_att = loginWindow.getAttribute("data-loginClass");
-        if(goodPassword && doublePassword && checkPhone(phoneInput.value))
-        {
-            if(data_att == "worker"){
-                try{
-                    let data = await registration_worker("test", phoneInput.value.trim(), passwordInput.value.trim());
-                    alert(JSON.stringify(data));
-                }
-                catch(e){
-                    console.error(e);
-                    alert("Ошибка: " + e.message);
-                }
-            }
+    registrationButton.addEventListener("click", () => {
+        if (goodPassword && doublePassword && checkPhone(phoneInput.value)) {
+            registrationWindow.style.display = "none";
+            nextRegistrationWindow.style.display = "flex";
+
+            document.querySelector(".reg-next-blocks").style.transform = "translateX(0)"; 
         }
-        else{
-            alert("failed to registration")
+    });
+
+    nButtons[0].addEventListener("click", () => {
+        if (goodName && goodFullname && goodFatherName) {
+            document.querySelector(".reg-next-blocks").style.transform = "translateX(-100%)";
+        } 
+    });
+
+    nButtons[1].addEventListener("click", async () => {
+        if (cityInput.value.trim().length < 2) {
+            return;
+        }
+
+        const data_att = loginWindow.getAttribute("data-loginClass");
+        if (data_att === "worker") {
+            try {
+                let fullName = `${nameInput.value} ${fullNameInput.value} ${fatherNameInput.value}`.trim();
+                let data = await registration_worker(
+                    fullName, 
+                    phoneInput.value.trim(), 
+                    passwordInput.value.trim(),
+                    cityInput.value.trim()
+                );
+                
+                alert("Успешно!");
+                console.log(data);
+            } catch (e) {
+                alert("Ошибка: " + e.message);
+            }
         }
     });
 });
