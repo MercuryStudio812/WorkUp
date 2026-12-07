@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="utf-8">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="styles/boardStyle.css">
+        <script src="scripts/board_style.js"></script>
+        <script src="scripts/board.js"></script>
     </head>
     <body>
         <header>
@@ -13,12 +16,25 @@
             <button class="header-button">Профиль</button>
         </header>
         <main>
-            <p class="main-vacancies-text">Вакансии КАТЕГОРИЯ в городе ГОРОД</p>
-            <div class="filters-button">Фильтры</div>
+            <div class="filters-header">
+                <p class="main-vacancies-text">Вакансии КАТЕГОРИЯ в городе ГОРОД</p>
+                <button class="filters-button">Фильтры</button>
+            </div> 
             <div class="vacancies"></div>
         </main>
-        <div class="filters">
-
+        <div class="filters" style="display: none;">
+            <div class="filters-up-block">
+                <p class="filters-title">Фильтры поиска</p>
+                <button class="close-filters"></button>
+            </div>
+            <div class="filters-block">
+                <p class="filters-text">Специальность</p>
+                <select class="filters-select"></select>
+            </div>
+            <div class="filters-block">
+                <p class="filters-text">Город</p>
+                <select class="filters-select"></select>
+            </div>
         </div>
     </body>
 </html>

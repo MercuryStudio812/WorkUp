@@ -22,59 +22,50 @@ document.addEventListener("DOMContentLoaded", () => {
         return true;
     }
 
-    async function loginWorker(){
-        try{
-            const res = await fetch("http://127.0.0.1:5000/loginWorker", {
+    async function loginUser(url) {
+        try {
+            const res = await fetch(url, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     phone: phoneInput.value.trim(),
                     password: passwordInput.value.trim()
                 })
             });
 
-            if(!res.ok){
-                const text = await res.text();
-                throw new Error(`HTTP ${res.status}: ${text}`);
-            }
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
             const data = await res.json();
-            const token = data["token"];
-            alert(data["message"]);
-
-            localStorage.setItem("client-token", token);
-            alert("Token saved!");
-
+            localStorage.setItem("client-token", data.token);
             return true;
-        }
-        catch(e){
-            alert("Ошибка входа: " + e);
+        } catch (e) {
+            alert("Ошибка входа: " + e.message);
             return false;
         }
     }
 
     loginButton.addEventListener("click", async () => {
-        if(checkPhone(phoneInput.value) && checkPassword(passwordInput.value)){
-            att = loginWindow.getAttribute("data-loginClass");
-            alert(att);
-            if(att == "worker"){
-                alert("Request");
-                const response = await loginWorker();
-
-                if(response == true){
-                    alert("Successfully");
-                    window.location.href = "board.html";
-                }
-                else{
-                    alert("Error in login process")
-                }
-            }
-        }
-        else{
-            alert("Incorrect phone or password")
+        if (!checkPhone(phoneInput.value) || !checkPassword(passwordInput.value)) {
+            alert("Incorrect phone or password");
             return;
+        }
+
+        const att = loginWindow.getAttribute("data-loginClass");
+        let url = "";
+
+        if (att === "worker") {
+            url = "http://127.0.0.1:5000/loginWorker";
+        } else if (att === "employer") {
+            url = "http://127.0.0.1:5000/loginEmployer";
+        } else {
+            alert("Unknown role");
+            return;
+        }
+
+        const success = await loginUser(url);
+        
+        if (success) {
+            window.location.href = "/board.html";
         }
     });
 });

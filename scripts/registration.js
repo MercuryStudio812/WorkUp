@@ -173,7 +173,29 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const data = await res.json();
-        console.log(data);
+        alert(JSON.stringify(data));
+        return data;
+    }
+
+    async function registration_employer(_company_name, _phone, _password, _city=null) {
+        const res = await fetch("http://127.0.0.1:5000/registrationEmployer", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                company_name: _company_name,
+                phone: _phone,
+                password: _password,
+                city: _city
+            }),
+        });
+
+        if (!res.ok) {
+            const text = await res.text();
+            throw new Error(`HTTP ${res.status}: ${text}`);
+        }
+
+        const data = await res.json();
+        alert(JSON.stringify(data));
         return data;
     }
 
@@ -187,20 +209,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     nButtons[0].addEventListener("click", () => {
-        if (goodName && goodFullname && goodFatherName) {
+        const data_att = loginWindow.getAttribute("data-loginClass");
+        if (data_att == "worker" && goodName && goodFullname && goodFatherName) {
             document.querySelector(".reg-next-blocks").style.transform = "translateX(-100%)";
         } 
+        else if (data_att == "employer" && goodName){
+            document.querySelector(".reg-next-blocks").style.transform = "translateX(-100%)";
+        }
+        else{
+            alert("bad info");
+        }
     });
 
     nButtons[1].addEventListener("click", async () => {
-        if(!goodCity || !goodSpecialty){
+        const data_att = loginWindow.getAttribute("data-loginClass");
+
+        if(data_att == "worker" && (!goodCity || !goodSpecialty)){
+            alert("bad info");
+            return;
+        }
+        else if(data_att == "employer" && !goodCity){
+            alert("bad info");
             return;
         }
 
-        const data_att = loginWindow.getAttribute("data-loginClass");
         if (data_att === "worker") {
             try {
                 let fullName = `${nameInput.value} ${fullNameInput.value} ${fatherNameInput.value}`.trim();
+                alert("request");
                 let data = await registration_worker(
                     fullName, 
                     phoneInput.value.trim(), 
@@ -212,6 +248,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 alert("Успешно!");
                 console.log(data);
             } catch (e) {
+                alert("Ошибка: " + e.message);
+            }
+        }
+        else if (data_att === "employer") {
+            try{
+                alert("request");
+                let data = await registration_employer(nameInput.value.trim(), phoneInput.value.trim(), passwordInput.value.trim(), cityInput.value.trim());
+                
+                alert("Успешно!");
+                console.log(data);
+            }
+            catch(e){
                 alert("Ошибка: " + e.message);
             }
         }
