@@ -486,8 +486,8 @@ header{
 
     .header-link {
         left: 0;
-        margin-left: 10px;
-        font-size: 0.85rem;
+        margin-left: 5px;
+        font-size: 1rem;
     }
     .about-block {
         padding-top: 6vh; 
